@@ -1,0 +1,1 @@
+delete from {{ table_name }} where {{ delete_conditions }}

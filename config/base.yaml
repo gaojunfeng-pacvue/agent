@@ -1,0 +1,28 @@
+loggers:
+  '':
+    level: INFO
+    handlers:
+      - 'console'
+  awscli.customizations.s3:
+    level: INFO
+    handlers:
+      - 'console'
+    propagate: False
+  botocore:
+    level: WARN
+    handlers:
+      - 'console'
+    propagate: False
+  boto3:
+    level: WARN
+    handlers:
+      - 'console'
+    propagate: False
+  snowflake:
+    level: WARN
+    handlers:
+      - 'console'
+  util_de.storage.snowflake:
+    level: WARN
+    handlers:
+      - 'console'

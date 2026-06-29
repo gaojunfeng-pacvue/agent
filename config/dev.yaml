@@ -1,0 +1,285 @@
+aws:
+  region_name: us-east-1
+
+s3:
+  bucket_name: h10-qa-replication-data
+  data_folder: airflow_local
+  chunk_size: 50000
+
+snowflake_copy_location:
+  stage: "@h10_analytics.public.sf_qa_s3_etl"
+  file_format: "h10_analytics.public.parquet"
+  single: False
+  header: True
+  max_file_size: 100000000
+  config_table_name: "sandbox_db.public.pacvue_qa_env_data_sync_config"
+
+snowflake_sandbox_db:
+  warehouse: pacvue
+  database: sandbox_db
+  schema: public
+  role: dataengineering
+
+snowflake_keywords_api:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: keywords_api
+  role: dataengineering
+
+snowflake_keywords_api_phrases:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: keywords_api_phrases
+  role: dataengineering
+
+snowflake_clickhouse_keywords:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: clickhouse_keywords
+  role: dataengineering
+
+snowflake_clickhouse_phrases:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: clickhouse_phrases
+  role: dataengineering
+
+snowflake_h10_main:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: h10_main
+  role: dataengineering
+
+snowflake_profits:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: profits
+  role: dataengineering
+
+snowflake_mws_listing:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: mws_listing
+  role: dataengineering
+
+snowflake_clickhouse_main:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: clickhouse_main
+  role: dataengineering
+
+snowflake_clickhouse_logs2:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: clickhouse_logs2
+  role: dataengineering
+
+snowflake_research_tools_api:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: research_tools_api
+  role: dataengineering
+
+snowflake_walmart_ds:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: walmart_ds
+  role: dataengineering
+
+snowflake_control_center:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: control_center
+  role: dataengineering
+
+snowflake_clickhouse_control_center:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: clickhouse_control_center
+  role: dataengineering
+
+snowflake_walmart_profits:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: walmart_profits
+  role: dataengineering
+
+snowflake_market_tracker_360:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: market_tracker_360
+  role: dataengineering
+
+snowflake_padp:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: padp
+  role: dataengineering
+
+snowflake_systems_dba:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: systems
+  role: dataengineering
+
+snowflake_systems_reviews:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: systems
+  role: dataengineering
+
+snowflake_systems_logs:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: systems
+  role: dataengineering
+
+snowflake_systems_dba2:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: systems
+  role: dataengineering
+
+snowflake_systems_dba3:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: systems
+  role: dataengineering
+
+snowflake_clickhouse_systems:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: clickhouse_systems
+  role: dataengineering
+
+snowflake_clickhouse_systems2:
+  warehouse: pacvue
+  database: h10_analytics
+  schema: clickhouse_systems
+  role: dataengineering
+
+snowflake_clickhouse_mt360:
+  warehouse: pacvue
+  database: h10_ds_production
+  schema: clickhouse_mt_360
+  role: dataengineering
+
+snowflake_clickhouse_mt360_v2:
+  warehouse: pacvue
+  database: h10_ds_production
+  schema: mt360
+  role: dataengineering
+
+postgres_keywords_api:
+  host: keywords-api-rds.helium-staging.com
+  database: kw_api_dba
+
+postgres_keywords_api_phrases:
+  host: keywords-api-rds.helium-staging.com
+  database: kw_api_phrases_dba
+
+postgres_h10_main:
+  host: helium10-main-rds.helium-staging.com
+  database: helium10
+
+postgres_profits:
+  host: helium10-main-rds.helium-staging.com
+  database: helium10_dashboard
+
+postgres_mws_listing:
+  host: helium10-main-rds.helium-staging.com
+  database: dba
+
+postgres_research_tools_api:
+  host: research-tools-api-rds.helium-staging.com
+  database: dba
+
+postgres_walmart_ds:
+  host: ds-walmart-rds.helium-staging.com
+  database: dba
+
+postgres_control_center:
+  host: control-center-rds.helium-staging.com
+  database: dba
+
+postgres_walmart_profits:
+  host: walmart-profits-rds.helium-staging.com
+  database: dba
+
+postgres_market_tracker_360:
+  host: mt360-rds.helium-staging.com
+  database: dba
+
+postgres_padp:
+  host: padp-rds.helium-staging.com
+  database: dba
+
+postgres_systems_dba:
+  host: systems-rds.helium-staging.com
+  database: dba
+
+postgres_systems_reviews:
+  host: systems-rds.helium-staging.com
+  database: reviews
+
+postgres_systems_logs:
+  host: systems-rds.helium-staging.com
+  database: logs
+
+postgres_systems_dba2:
+  host: systems-rds.helium-staging.com
+  database: dba2
+
+postgres_systems_dba3:
+  host: systems-rds.helium-staging.com
+  database: dba3
+
+clickhouse_keywords:
+  host: clickhouse-server-keywords.helium-staging.com
+  port_native: 9000
+  database: prod
+
+clickhouse_phrases:
+  host: clickhouse-server-keywords.helium-staging.com
+  port_native: 9000
+  database: prod
+
+clickhouse_main:
+  host: clickhouse-server-main.helium-staging.com
+  port_native: 9000
+  database: prod
+
+clickhouse_logs2:
+  host: clickhouse-server-main.helium-staging.com
+  port_native: 9000
+  database: logs
+
+clickhouse_control_center:
+  host: clickhouse-server-control-center.helium-staging.com
+  port_native: 9000
+  database: default
+
+clickhouse_padp:
+  host: clickhouse-server-padp.helium-staging.com
+  port_native: 9000
+  database: default
+
+clickhouse_systems:
+  host: clickhouse-server-systems.helium-staging.com
+  port_native: 9000
+  database: default
+
+clickhouse_systems2:
+  host: clickhouse-server2-systems.helium-staging.com
+  port_native: 9000
+  database: default
+
+clickhouse_mt360:
+  host: clickhouse-server-mt360.helium-staging.com
+  port_native: 9000
+  database: default
+
+clickhouse_mt360_v2:
+  host: clickhouse-server-mt360.helium-staging.com
+  port_native: 9000
+  database: mt360_v2
